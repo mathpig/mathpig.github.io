@@ -7,6 +7,7 @@ const blockSpeed = 4;
 const blockSize = 16;
 
 var player;
+var keySet = {};
 
 var entities = [];
 var toRemove = [];
@@ -251,12 +252,6 @@ function generateOmino(axisAligned) {
   }
 }
 
-var keySet = {};
-
-function distance(e1, e2) {
-  return Math.sqrt(Math.pow(e1.x - e2.x, 2) + Math.pow(e1.y - e2.y, 2));
-}
-
 class Block {
   constructor() {
     this.x = 0;
@@ -485,7 +480,7 @@ class Bullet extends Block {
 
 class Player {
   constructor() {
-    this.speed = Math.round(blockSize / 8);
+    this.speed = Math.round(blockSize / 6);
     this.x = 0;
     this.y = 0;
     this.vy = 0;
@@ -566,7 +561,7 @@ class Player {
         break;
       }
     }
-    this.vy += (blockSize / 100);
+    this.vy += (blockSize / 64);
     this.vy *= 0.95;
     var val = Math.sign(this.vy);
     var vy = Math.abs(this.vy);
